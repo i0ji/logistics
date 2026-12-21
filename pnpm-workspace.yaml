@@ -2,3 +2,6 @@ allowBuilds:
   '@parcel/watcher': true
 minimumReleaseAgeExclude:
   - webpack-cli@7.0.3
+overrides:
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
+  glob@<=14.0.5: ^14.0.6
