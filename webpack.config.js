@@ -1,42 +1,32 @@
 const path = require('path');
-const HTMLWebpackPlugin = require('html-webpack-plugin');
-const CopyPlugin = require('copy-webpack-plugin');
-const { CleanWebpackPlugin } = require('clean-webpack-plugin');
-const miniCss = require('mini-css-extract-plugin');
+const { defineConfig } = require('webpack');
 
-module.exports = {
+module.exports = defineConfig({
   context: path.resolve(__dirname, 'src'),
-  entry: './js/index.js',
+  entry: './index.html',
   output: {
     filename: 'bundle.[contenthash].js',
+    htmlFilename: 'index.html',
+    cssFilename: 'style.css',
+    assetModuleFilename: 'assets/[name].[contenthash][ext]',
     path: path.resolve(__dirname, 'dist'),
+    clean: true,
+    copy: [{ from: 'img', to: 'img' }],
   },
+  experiments: { html: true, css: true },
   module: {
     rules: [
       {
-        test: /\.(s*)css$/,
-        use: [miniCss.loader, 'css-loader', 'sass-loader'],
+        test: /\.s[ac]ss$/i,
+        use: ['sass-loader'],
+        type: 'css/auto',
       },
     ],
   },
-  plugins: [
-    new HTMLWebpackPlugin({
-      template: './index.html',
-    }),
-    new CopyPlugin({
-      patterns: [{ from: 'img', to: 'img' }],
-    }),
-    new CleanWebpackPlugin(),
-    new miniCss({
-      filename: 'style.css',
-    }),
-  ],
   devServer: {
-    static: {
-      directory: path.join(__dirname, 'src'),
-    },
+    static: { directory: path.join(__dirname, 'src') },
     open: true,
     compress: true,
     port: 9000,
   },
-};
+});
